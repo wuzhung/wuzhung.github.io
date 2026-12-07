@@ -812,7 +812,7 @@ html:has(.zs.on) .pf-mnav{position:fixed!important;z-index:199!important;backgro
 .zs-copy{display:none!important}
 .zs-intro{top:auto!important;bottom:12px!important}
 .zs-mail,.zs-ig{left:var(--zsap,76%)!important;right:auto!important;transform:none!important}
-.zs-mail,.zs-ig{bottom:auto!important;font-size:12px!important;line-height:1.3!important;letter-spacing:.06em!important;color:#cfcfcf!important}   /* a size down and a shade lighter than the menu above */
+.zs-mail,.zs-ig{bottom:auto!important;font-size:14px!important;line-height:1.3!important;letter-spacing:.06em!important;color:#cfcfcf!important}   /* a size down and a shade lighter than the menu above */
 .zs-mail:hover,.zs-ig:hover{color:#111!important}
 .zs-mail{top:var(--zsit,auto)!important}
 .zs-ig{top:calc(var(--zsit,0px) + 1.3em + 6px)!important}   /* (both start level with the top line of the intro) */
@@ -932,8 +932,10 @@ html body .pf-cue .field-cue,html body .field-cue{font-size:14px!important}
 html body nav.pf-menu a.pf-bl[href="#info"],html body nav.pf-menu a.pf-bl[href="#info"] .pf-roll,html body nav.pf-menu a.pf-bl[href="#info"] .pf-roll span,html body nav.pf-menu a.pf-bl[href="#info"] .pf-roll>span>span{font-size:20px!important;line-height:1.2!important}
 /* phones: WZ.PORTFOLIO and INFO match in size (the desktop 20px is only for wider screens) */
 @media (max-width:640px){html body .pf-tl .pf-copy,html body .pf-tl .pf-copy span,html body .zs-wz,html body .zs-wz span,html body a[href="#info"],html body a[href="#info"] span,html body nav.pf-menu a.pf-bl[href="#info"],html body nav.pf-menu a.pf-bl[href="#info"] .pf-roll,html body nav.pf-menu a.pf-bl[href="#info"] .pf-roll span,html body nav.pf-menu a.pf-bl[href="#info"] .pf-roll>span>span{font-size:16px!important}}
-/* desktop: the menu words (All Projects, LinkedIn, Behance) at 14px; INFO stays as it is */
-@media (min-width:641px){html body .zs-menu a:not(.is-on),html body .zs-menu a:not(.is-on) span,html body .zs-menu a.zs-sl,html body .zs-menu a.zs-sl span,html body .pf-menu-l a.pf-bl,html body .pf-menu-l a.pf-bl .pf-roll,html body .pf-menu-l a.pf-bl .pf-roll span{font-size:14px!important;line-height:1.25!important}}
+/* desktop: the menu words: the main visual's menu at 16px, the Info page menu at 14px; INFO stays as it is */
+@media (min-width:641px){html body .zs-menu a:not(.is-on),html body .zs-menu a:not(.is-on) span,html body .zs-menu a.zs-sl,html body .zs-menu a.zs-sl span{font-size:14px!important;line-height:1.25!important}html body .pf-menu-l a.pf-bl,html body .pf-menu-l a.pf-bl .pf-roll,html body .pf-menu-l a.pf-bl .pf-roll span{font-size:16px!important;line-height:1.25!important}}
+/* desktop and tablet: the intro sits in the left half and the email / @wuzhung in the right half, the intro stays bottom-anchored on the left; the contact block follows the intro's first line (--zsit) and stays on the menu's left edge; font sizes are unchanged; phones are unchanged */
+@media (min-width:641px){html body .zs-intro{left:0!important;right:auto!important;width:50%!important;box-sizing:border-box!important;padding:0 12px!important}}
 </style>
 </helmet>
 <div ref="{{setScroller}}" class="pf-root" style="position: relative; width: 100%; height: 100vh; min-height: 560px; overflow: hidden; background: #f3f2f0; overscroll-behavior: none">
@@ -4542,8 +4544,8 @@ class Component extends DCLogic {
   }
   _zsStart() {
     {   // mail and Instagram line up under All Projects
-      const sync = () => { const a = document.querySelector('.zs-menu a[href="#works"]'), m = document.querySelector('.zs-mail'), op = m && m.offsetParent; if (!a || !op || !a.offsetWidth) return; const tr = document.createRange(); tr.selectNodeContents(a); op.style.setProperty('--zsap', (tr.getBoundingClientRect().left - op.getBoundingClientRect().left).toFixed(1) + 'px');   /* measured from the first letter, not the link's box (its padding and flower are not the words) */ const it = document.querySelector('.zs-intro'); if (it && it.offsetHeight) op.style.setProperty('--zsit', (it.getBoundingClientRect().top - op.getBoundingClientRect().top).toFixed(1) + 'px'); };
-      sync(); [300, 900, 2000].forEach((ms) => setTimeout(sync, ms)); if (!this._zsApOn) { this._zsApOn = true; window.addEventListener('resize', sync); }
+      const sync = () => { const a = document.querySelector('.zs-menu a[href="#works"]'), m = document.querySelector('.zs-mail'), op = m && m.offsetParent; if (!a || !op || !a.offsetWidth) return; const tr = document.createRange(); tr.selectNodeContents(a); op.style.setProperty('--zsap', (tr.getBoundingClientRect().left - op.getBoundingClientRect().left).toFixed(1) + 'px');   /* measured from the first letter, not the link's box (its padding and flower are not the words) */ const ln = document.querySelector('.zs-intro .zs-ln'); if (ln && ln.offsetHeight) { const fs = parseFloat(getComputedStyle(ln).fontSize) || 0; op.style.setProperty('--zsit', (ln.getBoundingClientRect().top + fs * 0.15 - op.getBoundingClientRect().top).toFixed(1) + 'px'); } };
+      sync(); [300, 900, 2000, 3500].forEach((ms) => setTimeout(sync, ms)); if (!this._zsApOn) { this._zsApOn = true; window.addEventListener('resize', sync); }
     }
     this._zsAct = performance.now();   // (the idle clock starts when the page opens)
     if (!this._zsPtOn) { this._zsPtOn = true; window.addEventListener('pointermove', (e) => { const w = window.innerWidth || 1, h = window.innerHeight || 1; this._zsPt = { x: e.clientX / w * 2 - 1, y: e.clientY / h * 2 - 1 }; this._zsPtPx = { x: e.clientX, y: e.clientY }; this._zsAct = performance.now(); }, { passive: true });
