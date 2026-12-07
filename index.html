@@ -562,6 +562,7 @@ html.hs-on .pf-tl,html.hs-on nav.pf-menu:not(.pf-menu-l) a.pf-bl,html.hs-on .pf-
 
 @media (max-width:640px){nav.pf-menu.pf-menu-l{top:calc(50% - 17px)!important;bottom:auto!important}.pf-menu-l a.pf-bl[href="#works"]{left:50%!important;transform:translateX(-50%)!important;font-size:12px!important;white-space:nowrap}}   /* phones: All Projects sits dead centre, a size smaller */.hs.on .hs-t,.hs.on .hs-ix,.hs.on .hs-intro{pointer-events:auto}   /* the overlay itself lets clicks through, so the header (Information, Contact, the logo) still works */
 .hs-on .pf-menu,.hs-on .pf-logo{z-index:90!important}
+html.hs-on nav.pf-menu:not(.pf-menu-l){z-index:79!important}   /* INFO sits under the press blur (which is at 80) */
 .hs-t{position:absolute;left:0;top:0;overflow:hidden;will-change:transform,width,height;background:rgba(255,255,255,.08)}
 .hs-t img{display:block;width:100%;height:100%;object-fit:cover}
 .hs-x{all:unset;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);cursor:pointer;color:#fff;font-family:'Geist','Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:var(--lh0);text-shadow:0 0 8px rgba(60,70,34,.2)}.hs-x:hover{opacity:.6}
@@ -638,7 +639,7 @@ html.hs-on .pf-tl,html.hs-on nav.pf-menu:not(.pf-menu-l) a.pf-bl,html.hs-on .pf-
 .pf-menu.pf-menu-l{left:12px!important;right:auto!important}
 @media (min-width:1024px){.pf-menu{gap:38px!important}nav.pf-menu:not(.pf-menu-l){gap:4em!important}}   /* corner items a little further apart */
 @media (min-width:1024px){.pf-menu{right:12px!important}.pf-sound{top:auto!important;bottom:calc(3% - 37px)!important;right:calc(12px - 22px)!important}.pf-about-w{left:auto!important;right:12px!important;bottom:-5px!important;max-width:25em!important}.pf-about{text-align:left!important}}
-.pf-night{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.8s cubic-bezier(.76,0,.24,1);background:radial-gradient(ellipse 70% 60% at 30% 35%,rgba(255,236,200,.07),rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(12,20,28,.45),rgba(2,4,6,.7))}.hero-list .pf-night{opacity:0}   /* works list: a cool, cinematic night over the field */
+.pf-night{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.8s cubic-bezier(.76,0,.24,1);background:linear-gradient(180deg,rgba(10,10,10,.45),rgba(0,0,0,.7))}.hero-list .pf-night{opacity:0}   /* works list: a cool, cinematic night over the field */
 .list-back .pf-foot{transition:opacity .7s ease .25s,filter .7s ease .25s,transform .7s ease .25s!important}
 .pf-count{top:auto!important;bottom:max(4px,calc(2.2% - 10px))!important}   /* the work count sits bottom-left (where the info was) */
 .hero-list .pf-foot{opacity:0!important;filter:blur(6px)!important;transition:opacity .6s ease,filter .6s ease!important}
@@ -835,8 +836,8 @@ a.hs-vm{text-decoration:none;cursor:pointer}
 @keyframes zsAchoo{0%{opacity:0;transform:translate(-50%,8px) scale(.7)}12%{opacity:1;transform:translate(-50%,-6px) scale(1.15)}70%{opacity:1;transform:translate(-50%,-14px) scale(1)}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
 
 /* after midnight in Taipei: the sky over the field goes dark too */
-html.wz-night .pf-sky,html.wz-night .pf-field{background:linear-gradient(180deg,#0c111a 0%,#141c26 38%,#172024 100%)!important}
-html.wz-night .pf-haze{background:linear-gradient(180deg,#0c111a 0%,#141c26 38%,#172024 100%)!important}
+html.wz-night .pf-sky,html.wz-night .pf-field{background:linear-gradient(180deg,#0d0e11 0%,#131417 38%,#16171a 100%)!important}
+html.wz-night .pf-haze{background:linear-gradient(180deg,#0d0e11 0%,#131417 38%,#16171a 100%)!important}
 html.wz-night .pf-vig{background:radial-gradient(ellipse 82% 76% at 40% 38%,rgba(4,7,14,0) 40%,rgba(4,7,14,.3) 72%,rgba(4,7,14,.6) 100%)!important}
 html.wz-night .pf-sun{background:none!important}
 html.wz-night .pf-shadow i{background:#04070d!important}   /* (the shadow that passes over in a press: blue-black at night, not green) */
@@ -844,7 +845,7 @@ html.wz-night .pf-sun + div{background:radial-gradient(ellipse 34% 26% at 63% 82
 
 /* the rumour's Chinese line, small beneath the English */
 .pf-whisper h2.end{color:#FFFCCB!important;font-family:'Pinyon Script','Herr Von Muellerhoff',cursive!important;font-weight:400!important;font-style:normal!important;font-size:clamp(28px,2.9vw,52px)!important;line-height:1.12!important;letter-spacing:.01em!important;text-transform:none!important;font-variant:normal!important}
-.pf-whisper h2.end .zh{font-size:max(13px,.28em)!important;margin-top:2.6em!important}   /* (the script runs larger, so the Chinese line is scaled back to the same size) */   /* the rumour: a pale moon-yellow, in the same serif with its lower case */
+.pf-whisper h2.end .zh{font-size:max(13px,.44em)!important;margin-top:2.6em!important}   /* (the script runs larger, so the Chinese line is scaled back to the same size) */   /* the rumour: a pale moon-yellow, in the same serif with its lower case */
 .pf-whisper h2.end .w{filter:blur(10px)!important;transform:translateY(10px)!important;letter-spacing:0!important}
 .pf-whisper h2.end.on .w{opacity:1;filter:blur(0)!important;transform:none!important;transition:opacity 4.4s cubic-bezier(.45,0,.55,1) calc(var(--i) * 320ms),filter 4.4s cubic-bezier(.45,0,.55,1) calc(var(--i) * 320ms),transform 4.4s cubic-bezier(.45,0,.55,1) calc(var(--i) * 320ms)!important}   /* the rumour rises out of a blur like the headline does — only slower, word by word */
 .pf-whisper h2.end.on .zh{transition-delay:calc(var(--i) * 320ms + .6s)!important}
@@ -890,6 +891,8 @@ html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
 /* works on a press: a soft blur falls over them so the rumour reads clearly */
 html.hs-on .pf-whisper{z-index:80!important}
 html.hs-on .pf-whisper::before{content:'';position:absolute;inset:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:rgba(44,56,28,.1);opacity:0;transition:opacity .7s ease}
+html.wz-night .pf-whisper::before{background:rgba(8,10,12,.12)!important}
+html.hs-det .pf-whisper{display:none!important}   /* on a work page: no press blur or hint */   /* night: the press blur stays, but neutral (no green) */
 html.hs-on .pf-shadow{opacity:0!important}   /* (in the works the press leaves everything behind as it is: no shadow, nothing steps aside) */
 html.hs-on .pf-shon .pf-whisper::before{opacity:1}
 @media (max-width:640px){.hs.det .hs-ix{opacity:0!important;pointer-events:none!important;transition:opacity .4s ease!important}}   /* phones: the list steps back while a work is open */
@@ -1065,7 +1068,7 @@ const TOD_KEYS = [
   { h: 19.2, k: 'dusk' },  { h: 20.6, k: 'night' }, { h: 24,   k: 'night' }
 ];
 const TOD_PAL = {
-  night:   { bg: '#2e3f48', top: '#8494ae', shades: ['#384c52', '#43585d', '#506569', '#5e7477', '#748a8b'], sheen: '#dde7f6', haze: '#6f8099', sky: ['#4e5e7c', '#5d6d84', '#41545a'], sun: '#e2eaff', sunA: 0.32, vig: '#0a1018', vigA: 0.32, scrim: '#141c26' },   // moonlit, silver-blue
+  night:   { bg: '#2c2e32', top: '#8a8d94', shades: ['#3a3c40', '#46494e', '#53565b', '#61646a', '#72757b'], sheen: '#e4e6ea', haze: '#4c5057', sky: ['#4f525a', '#5e6169', '#44474d'], sun: '#e8eaf0', sunA: 0.14, vig: '#0b0c0e', vigA: 0.32, scrim: '#15171a' },   // moonlit, silver-blue
   dawn:    { bg: '#5a6656', top: '#ecd3c9', shades: ['#63705c', '#72806a', '#848f77', '#97a186', '#afb79b'], sheen: '#ffe9df', haze: '#e7d0ca', sky: ['#f1d6cf', '#d9c9c6', '#8e9a7e'], sun: '#ffd9c4', sunA: 0.4, vig: '#2a2630', vigA: 0.26, scrim: '#3a3a3a' },
   morning: { bg: '#6d8e57', top: '#e8ecd6', shades: ['#72935a', '#82a366', '#94b374', '#a8c288', '#c1d5a2'], sheen: '#fbfdf0', haze: '#e8edd6', sky: ['#eef1df', '#d7e0c2', '#93ad78'], sun: '#fff6d8', sunA: 0.34, vig: '#24301a', vigA: 0.22, scrim: '#34401c' },
   noon:    { bg: '#7c8f5e', top: '#ebe6cf', shades: ['#80945f', '#90a46c', '#a2b47c', '#b5c48f', '#cbd6a8'], sheen: '#fcf9ec', haze: '#efe8cc', sky: ['#f2ecd6', '#dedcbd', '#98a976'], sun: '#fff4d4', sunA: 0.34, vig: '#242c12', vigA: 0.24, scrim: '#34401c' },
@@ -1980,7 +1983,7 @@ void main(){ float core = max(vHW, 0.5); float cov = clamp(core + 0.5 - abs(vD),
     const p = this._gp, e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
     const K = [[0, 1, 1, 0, 1], [0.32, 1.12, 0.9, -6, 1.02], [0, 0.55, 0.5, 12, 1.3]];   // sepia, saturate, brightness, hue, contrast
     const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-    const v = window.__WZ_NIGHT && e < 0.001 ? [0, 0.7, 1, 10, 1.03] : lerp(K[0], K[1], e);   /* (night switched off for now: the works list stops at the warm late light) — after midnight the field's greens are drained toward a cold blue */
+    const v = window.__WZ_NIGHT ? [0, 0.7, 1, 10, 1.03] : lerp(K[0], K[1], e);   /* night: the works open with the same look as the night main visual (no warm grade) */   /* (night switched off for now: the works list stops at the warm late light) — after midnight the field's greens are drained toward a cold blue */
     const key = v.map((x) => x.toFixed(3)).join(',');
     if (key === this._gKey) return; this._gKey = key;
     const [sp, sa, br, hu, co] = v, s1 = 1 - sp;
@@ -2513,7 +2516,7 @@ class Component extends DCLogic {
     const el = this._hsEl, card = this._hsCard; if (!el || !card) return;
     if (k >= 0 && /^HUGH\b/i.test(String(((this._hsInfo || []))[k] && this._hsInfo[k].t || ''))) return;   // HUGH: paused (not openable) while its content is being revised
     document.documentElement.classList.toggle('hs-det', k >= 0);
-    if (k < 0) { clearTimeout(this._hsSwoT); el.classList.remove('swo'); card.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch (_) {} }); this._hsKt = 0; card.classList.remove('got'); el.classList.remove('det', 'sw'); (this._hsWarps || []).forEach((o) => o.off()); return; }
+    if (k < 0) { clearTimeout(this._hsSwoT); el.classList.remove('swo'); card.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch (_) {} }); this._hsKt = 0; this._hsK = -1; card.classList.remove('got'); el.classList.remove('det', 'sw');   /* closed (by the veil, Esc or the poster again): the same work can open next time */ (this._hsWarps || []).forEach((o) => o.off()); return; }
     const sw = !!(this._hsKt && el.classList.contains('det') && this._hsK !== k);   // previous / next: the card stays open, only its contents change
     const o = (this._hsInfo || [])[k] || { t: 'Untitled', m: '—', y: '—' };
     const nm = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(), lv = (this._lvData || []).find((d) => d.t && o.t && (nm(d.t) === nm(o.t) || (nm(d.t).split(' ')[0] === nm(o.t).split(' ')[0] && nm(d.t).split(' ')[0] !== 'TAIPEI')));   // (two works start with TAIPEI: match those by full name)
